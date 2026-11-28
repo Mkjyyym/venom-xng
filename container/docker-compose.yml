@@ -1,28 +1,32 @@
-# Read the documentation before using the `docker-compose.yml` file:
-# https://docs.searxng.org/admin/installation-docker.html
-
-name: searxng
+# تشغيل محلي:  docker compose -f container/docker-compose.yml up --build
+# ثم افتح http://localhost:8000
+name: venom-xng
 
 services:
-  core:
-    container_name: searxng-core
-    image: docker.io/searxng/searxng:${SEARXNG_VERSION:-latest}
-    restart: always
+  venom-xng:
+    build:
+      context: ..
+      dockerfile: container/Dockerfile
     ports:
-      - ${SEARXNG_HOST:+${SEARXNG_HOST}:}${SEARXNG_PORT:-8080}:${SEARXNG_PORT:-8080}
-    env_file: ./.env
+      - "8000:8000"
+    environment:
+      # البريد الحقيقي (اختياري — بدونها يعمل الوضع التجريبي ويظهر الكود على الشاشة)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_TLS: ${SMTP_TLS:-starttls}
+      VENOM_DEV_MODE: ${VENOM_DEV_MODE:-}
+      VENOM_SITE_NAME: ${VENOM_SITE_NAME:-Venom XNG}
+      SEARXNG_BASE_URL: ${SEARXNG_BASE_URL:-}
     volumes:
-      - ./core-config/:/etc/searxng/:Z
-      - core-data:/var/cache/searxng/
-
-  valkey:
-    container_name: searxng-valkey
-    image: docker.io/valkey/valkey:9-alpine
-    command: valkey-server --save 300 1 --save 60 1000 --loglevel warning
-    restart: always
-    volumes:
-      - valkey-data:/data/
+      - venom-data:/data            # قاعدة بيانات الدردشة والمستخدمين
+      - venom-config:/etc/searxng
+      - venom-cache:/var/cache/searxng
+    restart: unless-stopped
 
 volumes:
-  core-data:
-  valkey-data:
+  venom-data:
+  venom-config:
+  venom-cache:

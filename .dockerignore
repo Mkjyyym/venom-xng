@@ -1,6 +1,13 @@
-*
-
-!container/*.template.*
-!container/entrypoint.sh
-!searx/**
-!requirements*.txt
+# Keep the build context lean
+.git
+.github
+.devcontainer
+docs
+client
+tests
+utils
+data
+.env
+container/docker-compose.yml
+__pycache__
+*.pyc

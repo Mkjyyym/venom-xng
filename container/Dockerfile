@@ -1,67 +1,58 @@
+# Venom XNG — SearXNG fork with symbiote theme + chat/auth service.
+# Two stages, mirroring the official searxng container build:
+#   builder: installs all python deps (searxng + venom extras) with uv
+#   dist:    searxng/base:searxng + code + venv, single entrypoint runs both services
+
 FROM docker.io/searxng/base:searxng-builder AS builder
 
-COPY ./requirements.txt ./requirements-server.txt ./
+COPY ./requirements.txt ./requirements-server.txt ./requirements-venom.txt ./
 
 ENV UV_NO_MANAGED_PYTHON="true"
 
-RUN --mount=type=cache,id=uv,target=/root/.cache/uv set -eux -o pipefail; \
-    uv venv; \
-    uv pip install --requirements ./requirements.txt --requirements ./requirements-server.txt; \
-    uv cache prune --ci; \
-    find ./.venv/lib/ -type f -exec strip --strip-unneeded {} + || true; \
-    find ./.venv/lib/ -type d -name "__pycache__" -exec rm -rf {} +; \
-    find ./.venv/lib/ -type f -name "*.pyc" -delete; \
-    python -m compileall -q -f -j 0 --invalidation-mode=unchecked-hash ./.venv/lib/
-
-COPY --exclude=./searx/version_frozen.py ./searx/ ./searx/
-
 RUN set -eux -o pipefail; \
-    python -m compileall -q -f -j 0 --invalidation-mode=unchecked-hash ./searx/; \
-    find ./searx/static/ -type f \
-    \( -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.svg" \) \
-    -exec gzip -9 -k {} + \
-    -exec brotli -9 -k {} + \
-    -exec gzip --test {}.gz + \
-    -exec brotli --test {}.br +
+    uv venv; \
+    uv pip install \
+      --requirements ./requirements.txt \
+      --requirements ./requirements-server.txt \
+      --requirements ./requirements-venom.txt; \
+    uv cache prune --ci; \
+    find ./.venv/lib/ -type f -name "*.pyc" -delete
+
+COPY ./searx/ ./searx/
+COPY ./chat/ ./chat/
+
+RUN python -m compileall -q -f -j 0 ./searx/ ./chat/
 
 FROM docker.io/searxng/base:searxng AS dist
 
 COPY --chown=977:977 --from=builder /usr/local/searxng/.venv/ ./.venv/
 COPY --chown=977:977 --from=builder /usr/local/searxng/searx/ ./searx/
+COPY --chown=977:977 --from=builder /usr/local/searxng/chat/ ./chat/
 COPY --chown=977:977 ./container/ ./
-COPY --chown=977:977 ./searx/version_frozen.py ./searx/
 
 ARG CREATED="0001-01-01T00:00:00Z"
-ARG VERSION="unknown"
-ARG VCS_URL="unknown"
-ARG VCS_REVISION="unknown"
 
-LABEL org.opencontainers.image.created="$CREATED" \
-    org.opencontainers.image.description="SearXNG is a metasearch engine. Users are neither tracked nor profiled." \
-    org.opencontainers.image.documentation="https://docs.searxng.org/admin/installation-docker" \
+LABEL org.opencontainers.image.title="Venom XNG" \
+    org.opencontainers.image.description="SearXNG metasearch with a Venom theme, public/private group chat and email-code auth. Ready for Railway." \
     org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-    org.opencontainers.image.revision="$VCS_REVISION" \
-    org.opencontainers.image.source="$VCS_URL" \
-    org.opencontainers.image.title="SearXNG" \
-    org.opencontainers.image.url="https://searxng.org" \
-    org.opencontainers.image.version="$VERSION"
+    org.opencontainers.image.created="$CREATED"
 
-# Extended from:
-# https://codeberg.org/searxng/base/src/branch/main/Dockerfile
-ENV __SEARXNG_VERSION="$VERSION" \
+# Extended from the official searxng image envs:
+ENV __SEARXNG_VERSION="venom-xng" \
     __SEARXNG_SETTINGS_PATH="$__SEARXNG_CONFIG_PATH/settings.yml" \
-    GRANIAN_PROCESS_NAME="searxng" \
-    GRANIAN_INTERFACE="wsgi" \
-    GRANIAN_HOST="::" \
-    GRANIAN_PORT="8080" \
+    GRANIAN_HOST="127.0.0.1" \
+    GRANIAN_PORT="9080" \
     GRANIAN_WEBSOCKETS="false" \
-    GRANIAN_BLOCKING_THREADS="4" \
+    GRANIAN_BLOCKING_THREADS="8" \
     GRANIAN_WORKERS_KILL_TIMEOUT="30s" \
-    GRANIAN_BLOCKING_THREADS_IDLE_TIMEOUT="5m"
+    GRANIAN_BLOCKING_THREADS_IDLE_TIMEOUT="5m" \
+    SEARXNG_UPSTREAM="http://127.0.0.1:9080" \
+    VENOM_DATA_DIR="/data"
 
 VOLUME $__SEARXNG_CONFIG_PATH
 VOLUME $__SEARXNG_DATA_PATH
+VOLUME /data
 
-EXPOSE 8080
+EXPOSE 8000
 
-ENTRYPOINT ["/usr/local/searxng/entrypoint.sh"]
+ENTRYPOINT ["/usr/local/searxng/venom-entrypoint.sh"]

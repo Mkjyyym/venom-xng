@@ -1,0 +1,33 @@
+{% extends "base_chat.html" %}
+{% block title %}تفعيل الحساب{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-row">
+      <img class="brand-spider" src="/chat-static/icons/spider.svg" alt="">
+      <div class="brand-name">VENOM<span>XNG</span></div>
+    </div>
+    <p class="brand-sub">أدخل كود التفعيل المرسل إلى بريدك</p>
+
+    <form id="form-code" class="auth-form" novalidate>
+      <label>البريد الإلكتروني
+        <input type="email" id="vrf-email" required placeholder="you@example.com">
+      </label>
+      <label>كود التفعيل (6 أرقام)
+        <input type="text" id="vrf-code" inputmode="numeric" maxlength="6" required placeholder="———">
+      </label>
+      <button type="submit" class="btn-primary" id="vrf-btn">تفعيل ودخول</button>
+      <button type="button" class="btn-secondary" id="vrf-resend">إعادة إرسال الكود</button>
+      <div class="msg" id="msg-vrf" hidden></div>
+      {% if dev_mode %}
+      <div class="dev-note">وضع تجريبي: سيظهر الكود في رد الخادم مباشرة.</div>
+      {% endif %}
+      <a class="alt-link" href="/register">إنشاء حساب جديد</a>
+    </form>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>window.VENOM_PAGE = "verify";</script>
+<script src="/chat-static/js/auth.js?v={{ asset_v }}" defer></script>
+{% endblock %}

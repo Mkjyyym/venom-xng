@@ -1,0 +1,54 @@
+{% extends "base_chat.html" %}
+{% block title %}حساب جديد{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-row">
+      <img class="brand-spider" src="/chat-static/icons/spider.svg" alt="">
+      <div class="brand-name">VENOM<span>XNG</span></div>
+    </div>
+    <p class="brand-sub">حساب جديد بالبريد الإلكتروني + كود تحقق حقيقي</p>
+
+    {% if invite %}<div class="notice">تم إرسال دعوة لغرفة خاصة — أنشئ حسابك أولاً ثم انضم</div>{% endif %}
+
+    <form id="form-register" class="auth-form active" novalidate>
+      <label>اسم المستخدم
+        <input type="text" id="reg-username" maxlength="32" required placeholder="عنكبوت_حقيقي أو spidey99">
+      </label>
+      <label>البريد الإلكتروني
+        <input type="email" id="reg-email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <label>كلمة المرور
+        <input type="password" id="reg-password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل">
+      </label>
+      <button type="submit" class="btn-primary" id="reg-btn">إرسال كود التفعيل</button>
+      <div class="msg" id="msg-register" hidden></div>
+    </form>
+
+    <form id="form-code" class="auth-form" hidden novalidate>
+      <p class="code-sent" id="code-sent-note"></p>
+      <label>كود التفعيل (6 أرقام)
+        <input type="text" id="reg-code" inputmode="numeric" maxlength="6" required placeholder="———">
+      </label>
+      <button type="submit" class="btn-primary" id="verify-btn">تفعيل ودخول</button>
+      <button type="button" class="btn-secondary" id="resend-btn">إعادة إرسال الكود</button>
+      <div class="msg" id="msg-code" hidden></div>
+      <a class="alt-link" href="/register">تعديل البيانات</a>
+    </form>
+
+    {% if dev_mode %}
+    <div class="dev-note" id="dev-note" hidden>وضع تجريبي — كودك: <b id="dev-code"></b></div>
+    {% endif %}
+
+    <a class="alt-link" href="/login">لديك حساب؟ دخول</a>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.VENOM_PAGE = "register";
+  window.VENOM_INVITE = {{ invite|tojson }};
+  window.VENOM_DEV_MODE = {{ dev_mode|tojson }};
+</script>
+<script src="/chat-static/js/auth.js?v={{ asset_v }}" defer></script>
+{% endblock %}

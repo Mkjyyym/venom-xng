@@ -1,8 +1,96 @@
+# Venom XNG settings — extends the SearXNG defaults, Venom-flavored.
 # Read the documentation before extending the defaults:
 # https://docs.searxng.org/admin/settings/
 
 use_default_settings: true
 
+general:
+  instance_name: "Venom XNG"
+  donation_url: false
+
 server:
-  secret_key: "ultrasecretkey"
+  secret_key: "ultrasecretkey"  # replaced by the entrypoint on first start
   image_proxy: true
+  limiter: false                # redis-based; not used in this single-container build
+  public_instance: false
+
+search:
+  safe_search: 0
+  autocomplete: "google"
+  autocomplete_min: 2
+  favicon_resolver: "duckduckgo"   # site icons next to results
+  formats:
+    - html
+    - json
+    - rss
+    - csv
+
+ui:
+  default_theme: venom
+  default_locale: ""
+  static_use_hash: true
+
+brand:
+  pwa_colors:
+    theme_color_light: "#08080c"
+    background_color_light: "#08080c"
+    theme_color_dark: "#08080c"
+    background_color_dark: "#08080c"
+    theme_color_black: "#08080c"
+    background_color_black: "#050505"
+  custom:
+    links:
+      Venom Chat: "/chat"
+      Venom GitHub: "https://github.com/searxng/searxng"
+
+# Extra engines on top of the defaults -> "قوي جداً".
+# (top-level `engines:` merges per-name updates into the default engine list)
+engines:
+  - name: brave
+    disabled: false
+  - name: qwant
+    disabled: false
+  - name: startpage
+    disabled: false
+  - name: mojeek
+    disabled: false
+  - name: github
+    disabled: false
+  - name: gitlab
+    disabled: false
+  - name: stackoverflow
+    disabled: false
+  - name: superuser
+    disabled: false
+  - name: askubuntu
+    disabled: false
+  - name: docker hub
+    disabled: false
+  - name: pypi
+    disabled: false
+  - name: npm
+    disabled: false
+  - name: arch linux wiki
+    disabled: false
+  - name: duckduckgo images
+    disabled: false
+  - name: google images
+    disabled: false
+  - name: bing images
+    disabled: false
+  - name: brave.images
+    disabled: false
+  - name: duckduckgo videos
+    disabled: false
+  - name: youtube
+    disabled: false
+  - name: google news
+    disabled: false
+  - name: bing news
+    disabled: false
+  - name: duckduckgo news
+    disabled: false
+  - name: openstreetmap
+    disabled: false
+  - name: mdn
+    disabled: false

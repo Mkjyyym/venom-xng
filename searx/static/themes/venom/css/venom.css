@@ -1,0 +1,421 @@
+/* ============================================================
+   VENOM XNG theme — symbiote palette over SearXNG "simple"
+   Loaded after sxng-ltr/sxng-rtl.css, overrides every palette
+   variant so the whole instance stays Venom-branded.
+   ============================================================ */
+
+:root,
+.theme-light,
+.theme-dark,
+.theme-black,
+.theme-auto {
+  /* core */
+  --color-base-font: #c9c5c0;
+  --color-base-font-rgb: 201, 197, 192;
+  --color-base-background: #08080c;
+  --color-base-background-mobile: #08080c;
+  --color-url-font: #ff7a70;
+  --color-url-visited-font: #c99cc9;
+  /* header / footer / sidebar */
+  --color-header-background: #101016;
+  --color-header-border: #2a1218;
+  --color-footer-background: #0b0b10;
+  --color-footer-border: #241014;
+  --color-sidebar-border: #2a1218;
+  --color-sidebar-font: #d5d1cc;
+  --color-sidebar-background: #0e0e14;
+  --color-backtotop-font: #c9c5c0;
+  --color-backtotop-border: #2a1218;
+  --color-backtotop-background: #101016;
+  /* buttons */
+  --color-btn-background: #d10a10;
+  --color-btn-font: #ffffff;
+  --color-show-btn-background: #3a3a44;
+  --color-show-btn-font: #ececec;
+  /* search box */
+  --color-search-border: #3c3c46;
+  --color-search-shadow: 0 4px 18px rgba(209, 10, 16, 0.16);
+  --color-search-background: #101016;
+  --color-search-font: #f0eeeb;
+  --color-search-background-hover: #d10a10;
+  /* status */
+  --color-error: #ff6b6b;
+  --color-error-background: #2b0b0d;
+  --color-warning: #ffb347;
+  --color-warning-background: #2b1c0b;
+  --color-success: #7ef58e;
+  --color-success-background: #0b2b14;
+  /* categories */
+  --color-categories-item-selected-font: #ff3b3b;
+  --color-categories-item-border-selected: #d10a10;
+  /* autocomplete */
+  --color-autocomplete-font: #f0eeeb;
+  --color-autocomplete-border: #3c3c46;
+  --color-autocomplete-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  --color-autocomplete-background: #101016;
+  --color-autocomplete-background-hover: #1c0f13;
+  /* answers / keyvalue */
+  --color-answer-font: #d5d1cc;
+  --color-answer-background: #12121a;
+  --color-result-keyvalue-col-table: #101016;
+  --color-result-keyvalue-odd: #101016;
+  --color-result-keyvalue-even: #16161e;
+  /* results */
+  --color-result-background: #0e0e14;
+  --color-result-border: #23232c;
+  --color-result-url-font: #f0eeeb;
+  --color-result-vim-selected: rgba(209, 10, 16, 0.14);
+  --color-result-vim-arrow: #ff3b3b;
+  --color-result-description-highlight-font: #ffffff;
+  --color-result-link-font: #ff8a80;
+  --color-result-link-font-highlight: #ffb0a9;
+  --color-result-link-visited-font: #c99cc9;
+  --color-result-publishdate-font: #8a8a94;
+  --color-result-engines-font: #9a97a0;
+  --color-result-search-url-border: #2a1218;
+  --color-result-search-url-font: #d5d1cc;
+  --color-result-image-span-font: #c9c5c0;
+  --color-result-image-span-font-selected: #0a0a0f;
+  --color-result-image-background: #0e0e14;
+  /* settings tables */
+  --color-settings-tr-hover: #16161e;
+  --color-settings-engine-description-font: #8a8a94;
+  --color-settings-table-group-background: #0b0b12;
+  /* result detail modal */
+  --color-result-detail-font: #ffffff;
+  --color-result-detail-label-font: #a0a0a8;
+  --color-result-detail-background: #121216;
+  --color-result-detail-hr: #3a3a44;
+  --color-result-detail-link: #ff8a80;
+  --color-result-detail-loader-border: rgba(255, 255, 255, 0.2);
+  --color-result-detail-loader-borderleft: rgba(0, 0, 0, 0);
+  /* toolkit */
+  --color-toolkit-badge-font: #ffffff;
+  --color-toolkit-badge-background: #6e1216;
+  --color-toolkit-kbd-font: #0a0a0f;
+  --color-toolkit-kbd-background: #e8e8e8;
+  --color-toolkit-dialog-border: #3c3c46;
+  --color-toolkit-dialog-background: #101016;
+  --color-toolkit-tabs-label-border: #16161e;
+  --color-toolkit-tabs-section-border: #3c3c46;
+  --color-toolkit-select-background: #16161e;
+  --color-toolkit-select-border: #3c3c46;
+  --color-toolkit-select-background-hover: #1e1e28;
+  --color-toolkit-input-text-font: #f0eeeb;
+  --color-toolkit-checkbox-onoff-off-background: #16161e;
+  --color-toolkit-checkbox-onoff-on-background: #2a0b0d;
+  --color-toolkit-checkbox-onoff-on-mark-background: #d10a10;
+  --color-toolkit-checkbox-onoff-on-mark-color: #ffffff;
+  --color-toolkit-checkbox-onoff-off-mark-background: #5a5a64;
+  --color-toolkit-checkbox-onoff-off-mark-color: #0a0a0f;
+  --color-toolkit-checkbox-label-background: #16161e;
+  --color-toolkit-checkbox-label-border: #3c3c46;
+  --color-toolkit-checkbox-input-border: #d10a10;
+  --color-toolkit-engine-tooltip-border: #3c3c46;
+  --color-toolkit-engine-tooltip-background: #101016;
+  --color-toolkit-loader-border: rgba(255, 255, 255, 0.2);
+  --color-toolkit-loader-borderleft: rgba(0, 0, 0, 0);
+  /* misc */
+  --color-doc-code: #ffb0a9;
+  --color-doc-code-background: #1c0f14;
+  --color-bar-chart-primary: #d10a10;
+  --color-bar-chart-secondary: #ff7a45;
+  --color-image-resolution-background: rgba(0, 0, 0, 0.65);
+  --color-image-resolution-font: #ffffff;
+  --color-loading-indicator: rgba(209, 10, 16, 0.25);
+  --color-loading-indicator-gap: #d10a10;
+  --color-line-number: #6a3a44;
+  --color-favicon-background-color: #1c1c24;
+  --color-favicon-border-color: #2a2a34;
+}
+
+/* ---------------- symbiote atmosphere ---------------- */
+
+body {
+  background-image:
+    radial-gradient(1100px 480px at 50% -12%, rgba(209, 10, 16, 0.16), transparent 62%),
+    radial-gradient(900px 420px at 104% 104%, rgba(209, 10, 16, 0.07), transparent 55%),
+    radial-gradient(900px 420px at -4% 104%, rgba(120, 20, 30, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(209, 10, 16, 0.55);
+  color: #fff;
+}
+
+* {
+  scrollbar-color: #2a1218 #0e0e14;
+}
+
+/* ---------------- search box: red symbiote glow ---------------- */
+
+.search_box:focus-within,
+#search_view .search_box:focus-within {
+  border-color: #d10a10 !important;
+  box-shadow:
+    0 0 0 1px rgba(209, 10, 16, 0.65),
+    0 0 26px rgba(209, 10, 16, 0.28) !important;
+}
+
+#send_search {
+  background: linear-gradient(160deg, #e60f16, #a30708);
+}
+
+/* ---------------- results ---------------- */
+
+.result:hover,
+.result[data-vim-selected] {
+  border-color: rgba(209, 10, 16, 0.45);
+  box-shadow: 0 2px 14px rgba(209, 10, 16, 0.08);
+}
+
+.result h3 a {
+  color: var(--color-result-link-font);
+}
+
+.result .url_wrapper i,
+.result .link_url {
+  color: var(--color-result-publishdate-font);
+}
+
+/* category pills on the results header */
+#search_header .category:nth-child(2) label,
+.category label {
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------------- index hero ---------------- */
+
+.index .title {
+  min-height: 7rem;
+  margin: 7rem auto 4.5rem;
+  filter: drop-shadow(0 10px 38px rgba(209, 10, 16, 0.38));
+}
+
+.index h1 {
+  color: #f5f2ef;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.4),
+    0 0 26px rgba(209, 10, 16, 0.55);
+}
+
+.index .title a,
+.index #search_logo {
+  display: none;
+}
+
+.venom-hero-tag {
+  max-width: min(640px, 92vw);
+  margin: -2rem auto 2.5rem;
+  text-align: center;
+  color: #9a97a0;
+  font-size: 0.95em;
+  line-height: 1.7;
+}
+
+/* ---------------- footer ---------------- */
+
+footer {
+  opacity: 0.92;
+}
+
+footer p a {
+  color: var(--color-url-font);
+}
+
+.venom-tag {
+  display: block;
+  margin-top: 0.35em;
+  font-size: 0.82em;
+  color: #8a8a94;
+}
+
+.venom-tag b {
+  color: #ff3b3b;
+  font-weight: 600;
+}
+
+/* ---------------- chat floating button (FAB) ---------------- */
+
+.venom-chat-fab {
+  position: fixed;
+  z-index: 100000;
+  inset-inline-end: 18px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(209, 10, 16, 0.55);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(209, 10, 16, 0.5), rgba(20, 6, 8, 0.92) 58%),
+    #120a0c;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(209, 10, 16, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.venom-chat-fab:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 26px rgba(209, 10, 16, 0.5);
+}
+
+.venom-chat-fab:active {
+  transform: scale(0.96);
+}
+
+.venom-chat-fab svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.venom-chat-fab .venom-fab-dot {
+  position: absolute;
+  top: -2px;
+  inset-inline-end: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d10a10;
+  border: 2px solid #0a0a0f;
+}
+
+/* ---------------- chat panel ---------------- */
+
+.venom-chat-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  background: rgba(4, 4, 6, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.venom-chat-panel {
+  position: fixed;
+  z-index: 100002;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(440px, 100vw);
+  background: #0b0b10;
+  border-inline-start: 1px solid #2a1218;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  animation: venom-slide-in 0.22s ease both;
+}
+
+@keyframes venom-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+[dir="rtl"] .venom-chat-panel {
+  animation-name: venom-slide-in-rtl;
+}
+
+@keyframes venom-slide-in-rtl {
+  from { transform: translateX(-24px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.venom-chat-panel .venom-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #140a0c, #0b0b10);
+  border-bottom: 1px solid #2a1218;
+}
+
+.venom-chat-panel .venom-panel-bar .venom-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #f0eeeb;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.venom-chat-panel .venom-panel-title svg {
+  width: 22px;
+  height: 22px;
+}
+
+.venom-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.venom-panel-actions a,
+.venom-panel-actions button {
+  color: #c9c5c0;
+  background: #16161e;
+  border: 1px solid #3c3c46;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.venom-panel-actions a:hover,
+.venom-panel-actions button:hover {
+  color: #fff;
+  border-color: rgba(209, 10, 16, 0.6);
+}
+
+.venom-chat-panel iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #0b0b10;
+}
+
+@media (max-width: 640px) {
+  .venom-chat-panel {
+    width: 100vw;
+    border-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venom-chat-panel,
+  [dir="rtl"] .venom-chat-panel {
+    animation: none;
+  }
+  .venom-chat-fab {
+    transition: none;
+  }
+}
+
+/* ---------------- mobile fine-tuning ---------------- */
+
+@media (max-width: 640px) {
+  .index .title {
+    min-height: 5.5rem;
+    margin: 5rem auto 3rem;
+  }
+
+  .result {
+    border-width: 1px;
+  }
+
+  .venom-chat-fab {
+    width: 50px;
+    height: 50px;
+  }
+
+  .venom-chat-fab svg {
+    width: 30px;
+    height: 30px;
+  }
+}

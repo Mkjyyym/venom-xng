@@ -1,0 +1,55 @@
+{% extends "base_chat.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-row">
+      <img class="brand-spider" src="/chat-static/icons/spider.svg" alt="">
+      <div class="brand-name">VENOM<span>XNG</span></div>
+    </div>
+    <p class="brand-sub">ادخل إلى عرين السيمبيوت — دردشة عامة وخاصة</p>
+
+    {% if invite %}<div class="notice">تم إرسال دعوة لغرفة خاصة — سجّل الدخول للانضمام</div>{% endif %}
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="password" id="tab-password">كلمة المرور</button>
+      <button type="button" class="tab" data-tab="otp" id="tab-otp">كود بالبريد</button>
+    </div>
+
+    <form id="form-password" class="auth-form active" novalidate>
+      <label>البريد الإلكتروني
+        <input type="email" id="login-email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <label>كلمة المرور
+        <input type="password" id="login-password" autocomplete="current-password" required placeholder="••••••••">
+      </label>
+      <button type="submit" class="btn-primary" id="login-btn">دخول</button>
+      <div class="msg" id="msg-password" hidden></div>
+      <a class="alt-link" href="/register">ليس لديك حساب؟ اصنع واحد بثوانٍ</a>
+    </form>
+
+    <form id="form-otp" class="auth-form" novalidate>
+      <label>البريد الإلكتروني
+        <input type="email" id="otp-email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <button type="button" class="btn-secondary" id="otp-send">أرسل كود الدخول</button>
+      <div class="otp-row" id="otp-row" hidden>
+        <input type="text" inputmode="numeric" maxlength="6" id="otp-code" placeholder="——— 6 أرقام">
+        <button type="button" class="btn-primary" id="otp-verify">تحقق</button>
+      </div>
+      <div class="msg" id="msg-otp" hidden></div>
+    </form>
+
+    {% if dev_mode %}
+    <div class="dev-note">وضع تجريبي: لم تُضبط إعدادات SMTP — سيظهر كود التحقق مباشرة على الشاشة وسجلات الخادم. على Railway أضف متغيرات SMTP_* لتصل الرسائل للبريد فعلياً.</div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.VENOM_PAGE = "login";
+  window.VENOM_INVITE = {{ invite|tojson }};
+</script>
+<script src="/chat-static/js/auth.js?v={{ asset_v }}" defer></script>
+{% endblock %}

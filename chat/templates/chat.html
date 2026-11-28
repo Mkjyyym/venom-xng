@@ -1,0 +1,131 @@
+{% extends "base_chat.html" %}
+{% block title %}الدردشة{% endblock %}
+{% block body_class %}chat-body{% endblock %}
+{% block content %}
+<div class="chat-app {% if embed %}is-embed{% endif %}" id="chat-app">
+
+  <!-- ===== sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="/chat-static/icons/spider.svg" class="side-spider" alt="">
+      <span>VENOM<b>XNG</b></span>
+    </div>
+
+    <div class="user-chip">
+      <span class="avatar" id="me-avatar" style="background:#d10a10">V</span>
+      <span class="user-name" id="me-name">{{ user.username }}</span>
+      <button type="button" class="icon-btn" id="logout-btn" title="خروج">⎋</button>
+    </div>
+
+    <button type="button" class="btn-primary block" id="new-room-btn">+ غرفة جديدة</button>
+
+    <nav class="rooms" id="rooms-list">
+      <h3 class="rooms-title">غرفي</h3>
+      <ul id="rooms-mine"></ul>
+      <h3 class="rooms-title">غرف عامة</h3>
+      <ul id="rooms-public"></ul>
+    </nav>
+
+    <a class="back-to-search" href="/">⌕ العودة للبحث</a>
+  </aside>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+  <!-- ===== main ===== -->
+  <main class="chat-main">
+    <header class="room-header">
+      <button type="button" class="icon-btn burger" id="burger" aria-label="القائمة">☰</button>
+      <div class="room-title-wrap">
+        <h2 id="room-title" class="room-title">اختر غرفة للبدء</h2>
+        <span class="room-meta" id="room-meta"></span>
+      </div>
+      <div class="room-actions">
+        <button type="button" class="icon-btn" id="members-btn" title="الأعضاء" hidden>👥</button>
+        <button type="button" class="icon-btn" id="invite-btn" title="نسخ رابط الدعوة" hidden>🔗</button>
+        <button type="button" class="icon-btn" id="leave-btn" title="مغادرة الغرفة" hidden>↪</button>
+        <button type="button" class="icon-btn danger" id="delete-btn" title="حذف الغرفة" hidden>🗑</button>
+      </div>
+    </header>
+
+    <div class="conn-chip" id="conn-chip" data-state="idle">—</div>
+
+    <section class="messages" id="messages" aria-live="polite">
+      <div class="empty-state" id="empty-state">
+        <img src="/chat-static/icons/spider.svg" alt="" class="empty-spider">
+        <p>لا توجد غرفة مفتوحة<br>اختر غرفة من القائمة أو أنشئ واحدة</p>
+      </div>
+    </section>
+
+    <button type="button" class="jump-btn" id="jump-btn" hidden>رسائل جديدة ↓</button>
+
+    <div class="typing-strip" id="typing-strip" hidden></div>
+
+    <form class="composer" id="composer" hidden>
+      <textarea id="composer-input" rows="1" maxlength="2000"
+                placeholder="اكتب رسالة… (Enter للإرسال، Shift+Enter سطر جديد)"></textarea>
+      <button type="submit" class="send-btn" aria-label="إرسال">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>
+        </svg>
+      </button>
+    </form>
+  </main>
+</div>
+
+<!-- ===== new room dialog ===== -->
+<div class="modal" id="modal-new" hidden>
+  <div class="modal-card">
+    <h3>غرفة جديدة</h3>
+    <label>اسم الغرفة
+      <input type="text" id="new-room-name" maxlength="40" placeholder="مثال: عرين فينوم">
+    </label>
+    <label class="check-row">
+      <input type="checkbox" id="new-room-private">
+      <span>غرفة خاصة <small>(دخول برابط دعوة فقط)</small></span>
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-close>إلغاء</button>
+      <button type="button" class="btn-primary" id="create-room-btn">إنشاء</button>
+    </div>
+    <div class="msg" id="msg-new-room" hidden></div>
+  </div>
+</div>
+
+<!-- ===== members dialog ===== -->
+<div class="modal" id="modal-members" hidden>
+  <div class="modal-card">
+    <h3>الأعضاء <span class="muted" id="members-count"></span></h3>
+    <ul class="members-list" id="members-list"></ul>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-close>إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== invite dialog ===== -->
+<div class="modal" id="modal-invite" hidden>
+  <div class="modal-card">
+    <h3>رابط الدعوة</h3>
+    <p class="muted">أي شخص يفتح هذا الرابط ينضم للغرفة الخاصة.</p>
+    <div class="invite-row">
+      <input type="text" id="invite-link" readonly>
+      <button type="button" class="btn-primary" id="invite-copy">نسخ</button>
+    </div>
+    <button type="button" class="btn-secondary block" id="invite-reset">توليد رابط جديد (يلغي القديم)</button>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-close>إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.VENOM_USER = {{ user|tojson }};
+  window.VENOM_EMBED = {{ embed|tojson }};
+  window.VENOM_INVITE = {{ invite|tojson }};
+  window.VENOM_BASE_URL = {{ base_url|tojson }};
+</script>
+<script src="/chat-static/js/chat.js?v={{ asset_v }}" defer></script>
+{% endblock %}
