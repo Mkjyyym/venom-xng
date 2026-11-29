@@ -1,8 +1,6 @@
 # Venom XNG — SearXNG fork with symbiote theme + chat/auth service.
 # Two stages, mirroring the official searxng container build:
 #   builder: installs all python deps (searxng + venom extras) with uv
-# Two stages, mirroring the official searxng container build:
-#   builder: installs all python deps (searxng + venom extras) with uv
 #   dist:    searxng/base:searxng + code + venv, single entrypoint runs both services
 
 FROM docker.io/searxng/base:searxng-builder AS builder
@@ -21,6 +19,7 @@ RUN set -eux -o pipefail; \
     find ./.venv/lib/ -type f -name "*.pyc" -delete
 
 COPY ./searx/ ./searx/
+RUN printf '%s\n' 'VERSION_STRING = "venom-xng"' 'VERSION_TAG = "venom-xng"' 'DOCKER_TAG = "venom-xng"' 'GIT_URL = "https://github.com/Mkjyyym/venom-xng"' 'GIT_BRANCH = "main"' > ./searx/version_frozen.py
 COPY ./chat/ ./chat/
 
 RUN python -m compileall -q -f -j 0 ./searx/ ./chat/
@@ -44,6 +43,7 @@ ENV __SEARXNG_VERSION="venom-xng" \
     __SEARXNG_SETTINGS_PATH="$__SEARXNG_CONFIG_PATH/settings.yml" \
     GRANIAN_HOST="127.0.0.1" \
     GRANIAN_PORT="9080" \
+    GRANIAN_INTERFACE="wsgi" \
     GRANIAN_WEBSOCKETS="false" \
     GRANIAN_BLOCKING_THREADS="8" \
     GRANIAN_WORKERS_KILL_TIMEOUT="30s" \
