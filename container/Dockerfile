@@ -1,6 +1,8 @@
 # Venom XNG — SearXNG fork with symbiote theme + chat/auth service.
 # Two stages, mirroring the official searxng container build:
 #   builder: installs all python deps (searxng + venom extras) with uv
+# Two stages, mirroring the official searxng container build:
+#   builder: installs all python deps (searxng + venom extras) with uv
 #   dist:    searxng/base:searxng + code + venv, single entrypoint runs both services
 
 FROM docker.io/searxng/base:searxng-builder AS builder
@@ -49,9 +51,6 @@ ENV __SEARXNG_VERSION="venom-xng" \
     SEARXNG_UPSTREAM="http://127.0.0.1:9080" \
     VENOM_DATA_DIR="/data"
 
-VOLUME $__SEARXNG_CONFIG_PATH
-VOLUME $__SEARXNG_DATA_PATH
-VOLUME /data
 
 EXPOSE 8000
 
